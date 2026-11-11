@@ -9,12 +9,14 @@ A private Base64 encoder and decoder for **text and files**. Everything runs in 
 
 **Use it:** <https://6464.pages.dev/>
 
-![Base64 Encode & Decode – dark interface with Text, File → Base64 and Base64 → File tabs](screenshot.png)
+![Text tab: text on the left, live Base64 on the right](screenshot.png)
+
+![Base64 → File tab: pasted data URI on the left, detected SVG with preview and Download button on the right](screenshot-decode.png)
 
 ## 🌟 Features
 
 ### 🔤 Text ↔ Base64
-- Live two-way conversion: type text and get Base64, or paste Base64 and get text
+- Side-by-side panes that update both ways as you type: text → Base64, or Base64 → text
 - Full UTF-8 support (accents, Cyrillic, CJK, emoji), unlike plain `btoa()`
 - **URL-safe** output (`-` `_`, no `=` padding) for JWTs, URLs and filenames
 - Optional **MIME line wrapping** at 76 characters
@@ -22,10 +24,12 @@ A private Base64 encoder and decoder for **text and files**. Everything runs in 
 
 ### 📄 File → Base64
 - Drag and drop or click to browse (keyboard works too), up to 50MB
+- Shows the file's name, size and type, with a **Choose another** button
 - Turn the `data:` URI prefix on or off (`data:image/png;base64,...` or plain Base64)
 - Copy to clipboard, or save the result as a `.txt` file
 
 ### 📝 Base64 → File
+- Decodes live as you paste: no convert button. The file appears in the right-hand pane.
 - Accepts a `data:` URI (with parameters like `;charset=utf-8`) or plain Base64
 - Lenient input: line breaks, URL-safe characters and missing padding are all fine
 - **Detects the file type from the bytes** (PNG, JPEG, GIF, WebP, PDF, ZIP, GZIP, RAR, 7z, MP4, WebM, MP3, OGG, FLAC, WAV, fonts, WASM, EXE, SVG, JSON, XML, HTML, text …) when there is no MIME type
@@ -68,21 +72,21 @@ graph TD
 
 ### Text
 1. Open the **Text** tab (the default).
-2. Type in the **Text** box and the Base64 shows up below. Or paste Base64 into the **Base64** box and the text shows up above.
+2. Type in the **Text** pane and the Base64 shows up on the right. Or paste Base64 into the **Base64** pane and the text shows up on the left.
 3. Tick **URL-safe** or **Wrap lines at 76 chars** if you need them.
-4. Click **Copy text** or **Copy Base64**.
+4. Click **Copy** on either pane.
 
 ### File → Base64
 1. Open the **File → Base64** tab.
 2. Drop a file, click the box, or focus it and press Enter.
-3. Choose whether to keep the `data:` prefix.
-4. Copy the result, or **Save as .txt** for large files.
+3. Turn the `data:` prefix switch on or off.
+4. Click **Copy**, or **.txt** to save large results as a file.
 
 ### Base64 → File
 1. Open the **Base64 → File** tab.
 2. Paste a `data:` URI or plain Base64.
-3. Optional: enter a filename.
-4. Click **Convert & Prepare Download**, check the type and preview, then click **Download File**.
+3. The right-hand pane shows the detected type, size and a preview.
+4. Optional: change the filename, then click **Download file**.
 
 You can link straight to a tab: `#text`, `#to-base64`, `#from-base64`.
 
@@ -109,7 +113,7 @@ You can link straight to a tab: `#text`, `#to-base64`, `#from-base64`.
 | Text encoding | UTF-8 (`TextEncoder` / `TextDecoder`) |
 | Max file size | 50 MB |
 | Dependencies | None: one HTML file with inline CSS and JS |
-| Theme | Dark |
+| Theme | Dark, responsive (side-by-side panes on desktop, stacked on phones) |
 | Browsers | Current Chrome, Edge, Firefox, Safari, Opera |
 | Hosting | Cloudflare Pages, security headers in [`_headers`](_headers) |
 
