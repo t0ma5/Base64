@@ -1,13 +1,13 @@
 # 🔐 Base64 Encode & Decode
 
-[![Live](https://img.shields.io/badge/Live-base64--d7s.pages.dev-0a84ff)](https://base64-d7s.pages.dev/)
+[![Live](https://img.shields.io/badge/Live-6464.pages.dev-0a84ff)](https://6464.pages.dev/)
 [![Privacy](https://img.shields.io/badge/Privacy-100%25%20Client--Side-green)](#-privacy)
 [![Dependencies](https://img.shields.io/badge/Dependencies-Zero-brightgreen)](#-technical-details)
 [![License](https://img.shields.io/badge/License-GPL--3.0-blue)](#-license)
 
 A private Base64 encoder and decoder for **text and files**. Everything runs in your browser. Your text and files never leave your device.
 
-**Use it:** <https://base64-d7s.pages.dev/>
+**Use it:** <https://6464.pages.dev/>
 
 ![Base64 Encode & Decode – dark interface with Text, File → Base64 and Base64 → File tabs](screenshot.png)
 
@@ -128,7 +128,7 @@ Deploy to Cloudflare Pages (only the site files):
 
 ```bash
 mkdir -p dist && cp index.html _headers dist/
-npx wrangler pages deploy dist --project-name base64 --branch main
+npx wrangler pages deploy dist --project-name 6464 --branch main
 ```
 
 ## 🔒 Privacy
