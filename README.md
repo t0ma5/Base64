@@ -3,15 +3,13 @@
 [![Live](https://img.shields.io/badge/Live-6464.pages.dev-0a84ff)](https://6464.pages.dev/)
 [![Privacy](https://img.shields.io/badge/Privacy-100%25%20Client--Side-green)](#-privacy)
 [![Dependencies](https://img.shields.io/badge/Dependencies-Zero-brightgreen)](#-technical-details)
-[![License](https://img.shields.io/badge/License-GPL--3.0-blue)](#-license)
+[![License](https://img.shields.io/badge/License-MIT-blue)](#-license)
 
 A private Base64 encoder and decoder for **text and files**. Everything runs in your browser. Your text and files never leave your device.
 
 **Use it:** <https://6464.pages.dev/>
 
 ![Text tab: text on the left, live Base64 on the right](screenshot.png)
-
-![Base64 → File tab: pasted data URI on the left, detected SVG with preview and Download button on the right](screenshot-decode.png)
 
 ## 🌟 Features
 
@@ -115,7 +113,8 @@ You can link straight to a tab: `#text`, `#to-base64`, `#from-base64`.
 | Dependencies | None: one HTML file with inline CSS and JS |
 | Theme | Dark, responsive (side-by-side panes on desktop, stacked on phones) |
 | Browsers | Current Chrome, Edge, Firefox, Safari, Opera |
-| Hosting | Cloudflare Pages, security headers in [`_headers`](_headers) |
+| Security | Content-Security-Policy in a `<meta>` tag in `index.html`, so it also applies when you open the file locally |
+| Hosting | Cloudflare Pages, extra security headers in [`_headers`](_headers) |
 
 ## ⚙️ Run It Yourself
 
@@ -128,7 +127,7 @@ python -m http.server 8000
 # open http://localhost:8000
 ```
 
-Deploy to Cloudflare Pages (only the site files):
+Deploy to Cloudflare Pages (only the site files, not the README or screenshot):
 
 ```bash
 mkdir -p dist && cp index.html _headers dist/
@@ -147,4 +146,24 @@ npx wrangler pages deploy dist --project-name 6464 --branch main
 
 ## 📝 License
 
-GNU General Public License v3.0.
+MIT License
+
+Copyright (c) 2026 t0ma5
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
