@@ -21,7 +21,7 @@ A private Base64 encoder and decoder for **text and files**. Everything runs in 
 - Warns you when the Base64 is a binary file, not text, and points you to the file tab
 
 ### 📄 File → Base64
-- Drag and drop or click to browse (keyboard works too), up to 50MB
+- Drop a file anywhere on the page or click to browse (keyboard works too), up to 50MB
 - Shows the file's name, size and type, with a **Choose another** button
 - Turn the `data:` URI prefix on or off (`data:image/png;base64,...` or plain Base64)
 - Copy to clipboard, or save the result as a `.txt` file
@@ -30,13 +30,13 @@ A private Base64 encoder and decoder for **text and files**. Everything runs in 
 - Decodes live as you paste: no convert button. The file appears in the right-hand pane.
 - Accepts a `data:` URI (with parameters like `;charset=utf-8`) or plain Base64
 - Lenient input: line breaks, URL-safe characters and missing padding are all fine
-- **Detects the file type from the bytes** (PNG, JPEG, GIF, WebP, PDF, ZIP, GZIP, RAR, 7z, MP4, WebM, MP3, OGG, FLAC, WAV, fonts, WASM, EXE, SVG, JSON, XML, HTML, text …) when there is no MIME type
+- **Detects the file type from the bytes** (PNG, JPEG, GIF, WebP, AVIF, HEIC, PDF, Word, Excel, PowerPoint, OpenDocument, EPUB, ZIP, GZIP, RAR, 7z, MP4, MKV, WebM, MP3, M4A, OGG, FLAC, WAV, fonts, WASM, EXE, SVG, JSON, XML, HTML, text …) when there is no MIME type
 - Preview for images and text before you download
-- Picks the file extension from 190+ known MIME types, or you set the filename
+- Picks the file extension from about 180 known MIME types, or you set the filename
 
 ### 🛡️ Privacy & Security
 - No uploads, no cookies, no analytics, no external resources
-- Strict **Content-Security-Policy** with `connect-src 'none'`: the browser blocks the page from sending data anywhere
+- Strict **Content-Security-Policy** with `connect-src 'none'`: the browser blocks the page's scripts from making network requests
 - Pasted input is shown only as escaped text, so a crafted `data:` URI cannot inject HTML
 
 ## 📊 How It Works
@@ -71,7 +71,7 @@ graph TD
 ### Text
 1. Open the **Text** tab (the default).
 2. Type in the **Text** pane and the Base64 shows up on the right. Or paste Base64 into the **Base64** pane and the text shows up on the left.
-3. Tick **URL-safe** or **Wrap lines at 76 chars** if you need them.
+3. Switch on **URL-safe** or **Wrap at 76 chars** if you need them.
 4. Click **Copy** on either pane.
 
 ### File → Base64
@@ -110,7 +110,7 @@ You can link straight to a tab: `#text`, `#to-base64`, `#from-base64`.
 | Encoding | Base64 and Base64url (RFC 4648) |
 | Text encoding | UTF-8 (`TextEncoder` / `TextDecoder`) |
 | Max file size | 50 MB |
-| Dependencies | None: one HTML file with inline CSS and JS |
+| Dependencies | None: one HTML file with inline CSS and JS, plus a small `404.html` |
 | Theme | Dark, responsive (side-by-side panes on desktop, stacked on phones) |
 | Browsers | Current Chrome, Edge, Firefox, Safari, Opera |
 | Security | Content-Security-Policy in a `<meta>` tag in `index.html`, so it also applies when you open the file locally |
@@ -127,10 +127,10 @@ python -m http.server 8000
 # open http://localhost:8000
 ```
 
-Deploy to Cloudflare Pages (only the site files, not the README or screenshot):
+Deploy to Cloudflare Pages (only the site files; the screenshot is the link preview image):
 
 ```bash
-mkdir -p dist && cp index.html _headers dist/
+mkdir -p dist && cp index.html 404.html _headers screenshot.png dist/
 npx wrangler pages deploy dist --project-name 6464 --branch main
 ```
 
@@ -141,7 +141,7 @@ npx wrangler pages deploy dist --project-name 6464 --branch main
 ## ⚠️ Limitations
 
 - Maximum file size: 50MB (browser memory)
-- Very large Base64 results can make the text box slow. Use **Save as .txt** for those.
+- Results over 1,000,000 characters are only partly shown in the text box. **Copy** and **.txt** give you the full result.
 - Needs JavaScript
 
 ## 📝 License
