@@ -16,17 +16,18 @@ A private Base64 encoder and decoder for **text and files**. Everything runs in 
 ### 🔤 Text ↔ Base64
 - Side-by-side panes that update both ways as you type: text → Base64, or Base64 → text
 - Full UTF-8 support (accents, Cyrillic, CJK, emoji), unlike plain `btoa()`
-- **URL-safe** output (`-` `_`, no `=` padding) for JWTs, URLs and filenames
-- Optional **MIME line wrapping** at 76 characters
-- Warns you when the Base64 is a binary file, not text, and points you to the file tab
+- **Safe for links**: URL-safe output (`-` `_`, no `=` padding) for JWTs, URLs and file names
+- **Short lines**: MIME line wrapping at 76 characters
+- Tells you when the Base64 is a file, not text, and points you to the right tab
+- **Clear** can be undone
 
-### 📄 File → Base64
+### 📄 File to Base64
 - Drop a file anywhere on the page or click to browse (keyboard works too), up to 50MB
 - Shows the file's name, size and type, with a **Choose another** button
 - Turn the `data:` URI prefix on or off (`data:image/png;base64,...` or plain Base64)
-- Copy to clipboard, or save the result as a `.txt` file
+- Copy the result, or save it as a text file
 
-### 📝 Base64 → File
+### 📝 Base64 to file
 - Decodes live as you paste: no convert button. The file appears in the right-hand pane.
 - Accepts a `data:` URI (with parameters like `;charset=utf-8`) or plain Base64
 - Lenient input: line breaks, URL-safe characters and missing padding are all fine
@@ -48,12 +49,12 @@ graph TD
     T1 --> T2[UTF-8 encode / decode live]
     T2 --> T3[Copy result]
 
-    B -->|File → Base64| C[Select or drop file]
+    B -->|File to Base64| C[Select or drop file]
     C --> E[Read file in browser]
     E --> F[Encode to Base64]
-    F --> H[Copy or save as .txt]
+    F --> H[Copy or save as text file]
 
-    B -->|Base64 → File| D[Paste Base64 or data URI]
+    B -->|Base64 to file| D[Paste Base64 or data URI]
     D --> I[Normalise and validate]
     I --> J[Decode to bytes]
     J --> K[Detect type from MIME or magic bytes]
@@ -71,20 +72,20 @@ graph TD
 ### Text
 1. Open the **Text** tab (the default).
 2. Type in the **Text** pane and the Base64 shows up on the right. Or paste Base64 into the **Base64** pane and the text shows up on the left.
-3. Switch on **URL-safe** or **Wrap at 76 chars** if you need them.
+3. Switch on **Safe for links** or **Short lines** if you need them.
 4. Click **Copy** on either pane.
 
-### File → Base64
-1. Open the **File → Base64** tab.
-2. Drop a file, click the box, or focus it and press Enter.
-3. Turn the `data:` prefix switch on or off.
-4. Click **Copy**, or **.txt** to save large results as a file.
+### File to Base64
+1. Open the **File to Base64** tab.
+2. Drop a file, or press **Choose a file**.
+3. Switch **Start with the file type** (the `data:` prefix) on or off.
+4. Click **Copy**, or **Save as text file** for large results.
 
-### Base64 → File
-1. Open the **Base64 → File** tab.
+### Base64 to file
+1. Open the **Base64 to file** tab.
 2. Paste a `data:` URI or plain Base64.
 3. The right-hand pane shows the detected type, size and a preview.
-4. Optional: change the filename, then click **Download file**.
+4. Optional: change the file name, then click **Save file**.
 
 You can link straight to a tab: `#text`, `#to-base64`, `#from-base64`.
 
@@ -110,8 +111,8 @@ You can link straight to a tab: `#text`, `#to-base64`, `#from-base64`.
 | Encoding | Base64 and Base64url (RFC 4648) |
 | Text encoding | UTF-8 (`TextEncoder` / `TextDecoder`) |
 | Max file size | 50 MB |
-| Dependencies | None: one HTML file with inline CSS and JS, plus a small `404.html` |
-| Theme | Dark, responsive (side-by-side panes on desktop, stacked on phones) |
+| Dependencies | None: one HTML file with inline CSS, JS and font, plus a small `404.html` |
+| Look | Flat and dark, set in Montserrat, responsive (side-by-side panes on desktop, stacked on phones) |
 | Browsers | Current Chrome, Edge, Firefox, Safari, Opera |
 | Security | Content-Security-Policy in a `<meta>` tag in `index.html`, so it also applies when you open the file locally |
 | Hosting | Cloudflare Pages, extra security headers in [`_headers`](_headers) |
@@ -130,7 +131,7 @@ python -m http.server 8000
 Deploy to Cloudflare Pages (only the site files; the screenshot is the link preview image):
 
 ```bash
-mkdir -p dist && cp index.html 404.html _headers screenshot.png dist/
+mkdir -p dist && cp index.html 404.html _headers OFL.txt screenshot.png dist/
 npx wrangler pages deploy dist --project-name 6464 --branch main
 ```
 
@@ -141,9 +142,11 @@ npx wrangler pages deploy dist --project-name 6464 --branch main
 ## ⚠️ Limitations
 
 - Maximum file size: 50MB (browser memory)
-- Results over 1,000,000 characters are only partly shown in the text box. **Copy** and **.txt** give you the full result.
+- Results over 1,000,000 characters are only partly shown in the text box. **Copy** and **Save as text file** give you the full result.
 - Needs JavaScript
 
 ## 📝 License
 
 [MIT](LICENSE) © 2026 t0ma5
+
+The embedded font Montserrat is under the [SIL Open Font License](OFL.txt).
